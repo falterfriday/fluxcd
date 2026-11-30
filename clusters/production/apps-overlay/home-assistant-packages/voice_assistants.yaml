@@ -13,6 +13,8 @@ homekit:
         - switch.printer
         - switch.downstairs_litter_robot_4
         - switch.upstairs_litter_robot_4
+        - switch.christmas_lights
+        - switch.christmas_lights_2
 
 cloud:
   google_actions:
