@@ -5,6 +5,7 @@ resources:
   - ../../../apps/mealie-ai-config
   - ../../../apps/mealie-gkeep-sync
   - ../../../apps/opengym
+  - ../../../apps/bob-target
   - home-assistant-backup.yaml
   - home-assistant-cnpg-backup.yaml
   - mealie-cnpg-backup.yaml
