@@ -84,6 +84,8 @@ spec:
               subPath: data
             - name: users
               mountPath: /var/lib/opencloud-users
+            - name: thumbnails-cache
+              mountPath: /var/cache/opencloud-thumbnails
             - name: csp
               mountPath: /etc/opencloud-csp
               readOnly: true
@@ -125,6 +127,9 @@ spec:
         - name: users
           persistentVolumeClaim:
             claimName: opencloud-users
+        - name: thumbnails-cache
+          persistentVolumeClaim:
+            claimName: opencloud-thumbnails
         - name: csp
           configMap:
             name: opencloud-csp
