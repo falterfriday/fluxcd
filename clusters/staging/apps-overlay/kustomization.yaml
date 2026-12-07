@@ -38,3 +38,19 @@ patches:
       kind: Ingress
       name: opencloud
       namespace: opencloud
+  - target:
+      kind: PersistentVolumeClaim
+      name: opencloud-data
+      namespace: opencloud
+    patch: |
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 2Gi
+  - target:
+      kind: PersistentVolumeClaim
+      name: opencloud-thumbnails
+      namespace: opencloud
+    patch: |
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 1Gi

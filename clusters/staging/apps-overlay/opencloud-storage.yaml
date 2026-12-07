@@ -22,7 +22,7 @@ spec:
     - noatime
   nfs:
     server: 10.130.0.6
-    path: /mnt/pool_hdd_1/opencloud
+    path: /mnt/pool_hdd_1/opencloud/staging
 
 ---
 apiVersion: v1
