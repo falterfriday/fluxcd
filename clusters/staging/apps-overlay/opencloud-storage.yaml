@@ -1,0 +1,40 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: opencloud-users-staging
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: opencloud
+    name: opencloud-users
+  mountOptions:
+    - nfsvers=4.2
+    - hard
+    - proto=tcp
+    - timeo=600
+    - retrans=2
+    - noatime
+  nfs:
+    server: 10.130.0.6
+    path: /mnt/pool_hdd_1/opencloud
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opencloud-users
+  namespace: opencloud
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  volumeName: opencloud-users-staging
+  resources:
+    requests:
+      storage: 1Ti
