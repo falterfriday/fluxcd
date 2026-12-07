@@ -6,9 +6,16 @@ resources:
   - ../../../apps/mealie-gkeep-sync
   - ../../../apps/opengym
   - ../../../apps/bob-target
+  - ../../../apps/opencloud
   - home-assistant-backup.yaml
   - home-assistant-cnpg-backup.yaml
   - mealie-cnpg-backup.yaml
+  - opencloud-storage.yaml
+configMapGenerator:
+  - name: opencloud-cluster
+    namespace: opencloud
+    envs:
+      - opencloud-cluster.env
 patches:
   - path: mealie.yaml
     target:
@@ -26,3 +33,8 @@ patches:
     target:
       kind: HelmRelease
       name: opengym
+  - path: opencloud.yaml
+    target:
+      kind: Ingress
+      name: opencloud
+      namespace: opencloud
