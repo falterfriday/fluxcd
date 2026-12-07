@@ -83,7 +83,7 @@ spec:
               mountPath: /var/lib/opencloud
               subPath: data
             - name: users
-              mountPath: /var/lib/opencloud/storage/users
+              mountPath: /var/lib/opencloud-users
             - name: csp
               mountPath: /etc/opencloud-csp
               readOnly: true
