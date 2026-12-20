@@ -1,0 +1,11 @@
+# Production gets the Agent's read identity only: no minter, Executor or write RBAC.
+# Enabling the Executor here is a separate decision (stp-labs/bob ADR-0002: audit log first).
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: bob
+  namespace: bob
+spec:
+  values:
+    target:
+      executor: false
