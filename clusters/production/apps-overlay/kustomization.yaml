@@ -6,6 +6,7 @@ resources:
   - ../../../apps/mealie-gkeep-sync
   - ../../../apps/opengym
   - ../../../apps/opencloud
+  - ../../../apps/bob-target
   - home-assistant-backup.yaml
   - home-assistant-cnpg-backup.yaml
   - mealie-cnpg-backup.yaml
@@ -56,3 +57,7 @@ patches:
       kind: Ingress
       name: opencloud
       namespace: opencloud
+  - path: bob-target.yaml
+    target:
+      kind: HelmRelease
+      name: bob
